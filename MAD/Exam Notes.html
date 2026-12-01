@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Application Development | Semester 6</title><style>
+:root{color-scheme:light;--bg:#edf3f5;--paper:#fff;--navy:#153047;--ink:#182d39;--muted:#48606d;--line:#d9e5e8;--accent:#12675c;--soft:#edf8f5}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Segoe UI','Iskoola Pota',Nirmala UI,sans-serif}
+a{color:#095d65;text-decoration-thickness:.08em;text-underline-offset:.15em} a:hover{color:#002b39} a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cd8138;outline-offset:3px}
+header{background:var(--navy);color:white;padding:2.8rem 1.3rem 2.5rem;border-bottom:5px solid #3aa58d}
+.wrap{max-width:1180px;margin:0 auto} .crumb{color:#c1e9e2;font-size:.91rem;text-decoration:none} .crumb:hover{color:white}
+h1,h2,h3{line-height:1.22} h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;margin:.6rem 0 .5rem;max-width:24ch} h2{font-size:1.55rem;margin:0 0 .85rem;color:var(--navy)} h3{font-size:1.17rem}
+.deck{color:#f0f7f9;max-width:70ch;margin:0}.lead{border-left:4px solid #208373;background:var(--soft);padding:.8rem 1rem;margin:0 0 1.3rem;border-radius:0 .65rem .65rem 0}
+main.wrap{padding:1.6rem 1rem 3rem} .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.25rem;align-items:start}
+nav,article,.source,details.catalog{background:var(--paper);border:1px solid var(--line);border-radius:.9rem}
+nav{position:sticky;top:1rem;padding:1rem;max-height:calc(100vh - 2rem);overflow:auto} nav strong{display:block;margin-bottom:.4rem} nav ol{margin:.2rem 0 .6rem;padding-left:1.35rem} nav a{display:block;padding:.25rem 0;font-size:.94rem}
+article,.source{padding:clamp(1rem,3vw,1.7rem);margin:0 0 1rem;scroll-margin-top:1rem}
+article p,article li{max-width:86ch} p{margin:.55rem 0 .9rem} li{margin:.32rem 0} li p{margin:.2rem 0} strong{color:#114e49}
+.table-scroll{overflow-x:auto;margin:1rem 0} table{width:100%;border-collapse:collapse;font-size:.94rem} th,td{text-align:left;vertical-align:top;padding:.55rem .66rem;border:1px solid var(--line)} th{background:#dceeea;color:#123c37} tbody tr:nth-child(even){background:#f6faf9}
+code{background:#eaf2f4;border-radius:4px;padding:.12em .3em;color:#123849;font-family:Consolas,monospace;font-size:.92em} pre{background:#10283a;color:#effafd;padding:1rem;border-radius:.65rem;overflow:auto;line-height:1.45} pre code{color:inherit;background:transparent;padding:0}
+details.refs{background:#f5faf9;border:1px solid var(--line);padding:.5rem .85rem;border-radius:.55rem;margin-top:1rem;font-size:.89rem} details.catalog{padding:1rem 1.45rem;margin-top:1rem} summary{cursor:pointer;font-weight:650;color:var(--accent)} .meta{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1rem} .card{display:block;background:white;border:1px solid var(--line);border-radius:.85rem;padding:1.1rem;text-decoration:none} .card strong{display:block;font-size:1.13rem} .card span{display:block;margin-top:.3rem;color:var(--muted)} .card:hover{border-color:var(--accent)}
+.topic-list{margin:.5rem 0 0;padding-left:1.2rem} .paper-nav{margin-top:.6rem} .paper-nav a{font-weight:650}.refs ul,.catalog ul{padding-left:1.3rem;overflow-wrap:anywhere}
+@media(max-width:790px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} nav ol{columns:2} nav li{break-inside:avoid} article,.source{padding:1rem}}
+@media(max-width:540px){nav ol{columns:1} th,td{min-width:8rem} header{padding:1.8rem 1rem}}
+@media print{@page{size:A4;margin:13mm}html{scroll-behavior:auto}body{background:white;font-size:10.5pt}header{padding:0 0 7mm;background:white;color:#122b3e;border-bottom:1px solid #8ca6aa}.crumb,nav{display:none}h1{font-size:25pt}.deck{color:#253a45} main.wrap{padding:.7rem 0 0}.layout{display:block} article,.source{border:0;border-radius:0;padding:0 0 .6rem;margin:0} h2,h3{break-after:avoid} table,pre,.lead{break-inside:avoid} pre{white-space:pre-wrap;background:#f0f5f6;color:#172d3a} .table-scroll{overflow:visible} a{color:#193b41}.refs{display:none}}
+.sidiag{background:white;border:1px solid #c6dfda;border-radius:14px;margin:0 0 1.25rem;padding:1.3rem}.sipath{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:#12675c}.sipath b{background:#e5f4ef;border:1px solid #aed3c9;border-radius:.45rem;padding:.45rem .7rem}@media(max-width:620px){.sipath{flex-direction:column;align-items:stretch;text-align:center}.sipath span{transform:rotate(90deg)}}.mindmap{background:#fff;border:1px solid #c6dfda;border-radius:14px;padding:1.3rem;margin-bottom:1.25rem}.mindroot{display:table;margin:0 auto;text-align:center;background:#153047;color:white;padding:.6rem 1rem;border-radius:.6rem}.mindbranches{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:0;padding:0;list-style:none}.mindbranches>li{flex:1 1 180px;position:relative;margin:0;padding-top:1.45rem}.mindbranches>li:before{content:'';display:block;position:absolute;top:0;height:1.45rem;left:50%;border-left:2px solid #55988d}.mindbranches>li:after{content:'';position:absolute;top:0;left:-.5rem;right:-.5rem;border-top:2px solid #55988d}.mindbranches>li:first-child:after{left:50%}.mindbranches>li:last-child:after{right:50%}.mindstem{height:1rem;width:50%;border-right:2px solid #55988d}.mindbranches h3{background:#e4f3ee;color:#13584e;border-radius:.45rem;padding:.55rem;text-align:center;margin:0}.mindbranches ul{margin:.65rem 0 0 .85rem;padding-left:1.2rem;border-left:2px solid #bdd9d2}.mindbranches li{overflow-wrap:anywhere}@media(max-width:760px){.mindroot{margin-left:0}.mindstem{display:none}.mindbranches{display:block;border-left:2px solid #55988d;margin-left:1rem;padding-left:1rem}.mindbranches>li{padding-top:.8rem}.mindbranches>li:after{display:none}.mindbranches>li:before{height:0;top:2rem;left:-1rem;width:1rem;border-top:2px solid #55988d}.mindbranches h3{text-align:left}}</style></head>
+<body><header><div class="wrap"><a class="crumb" href="../index.html">← Semester 6 · Exam notes</a><h1>Mobile Application Development</h1><p class="deck">Android UI, lifecycle, intents, networking, state සහ storage</p></div></header>
+<main class="wrap"><p class="lead" lang="si">Use case එකක input, UI state, lifecycle සහ data store වෙන වෙනම හඳුනාගන්න. Rotation එකක් දුන්නොත් මොන data එක මොන තැනක save කරනවද කියලා උදාහරණයෙන් ලියන්න.</p><section class="mindmap" aria-label="Mind map"><h2>පාඩමේ Mind Map</h2><div class="mindroot">Mobile Application Development</div><div class="mindstem"></div><ul class="mindbranches"><li><h3>පරිශීලක තිරය</h3><ul><li>Layout හා RecyclerView</li><li>Activity හා Fragment lifecycle</li></ul></li><li><h3>දත්ත හා state</h3><ul><li>ViewModel හා saved state</li><li>Room / SQLite හා preferences</li></ul></li><li><h3>සන්නිවේදනය</h3><ul><li>Intent හා broadcast</li><li>Retrofit හා HTTP</li></ul></li></ul></section><section class="sidiag" lang="si"><h2>Booking එකක් screen එකේ පෙන්වන හැටි</h2><p>Room database එකේ වෙන්කිරීමක් සටහන් වූ විට repository එකෙන් එය ViewModel වෙත ලබාගන්න පුළුවන්. ViewModel එක screen එකට අවශ්‍ය තොරතුරු සකසනවා. Screen එක rotate වුණත් ViewModel එකට දත්ත තබාගන්න පුළුවන්. App එක වසා නැවත විවෘත කළ විට කලින් වෙන්කිරීම ලබාගන්නේ database එකෙන්.</p><div class="sipath"><b>Room database</b> <span aria-hidden="true">→</span> <b>Repository</b> <span aria-hidden="true">→</span> <b>ViewModel හි UI state</b> <span aria-hidden="true">→</span> <b>තිරයේ booking ලැයිස්තුව</b></div></section><div class="layout"><nav aria-label="Contents"><strong>Contents</strong><ol><li><a href="#chapter-1">Mobile platforms and development approaches</a></li><li><a href="#chapter-2">Density, layout, adapters and fragments</a></li><li><a href="#chapter-3">Intents, Linkify and broadcast receivers</a></li><li><a href="#chapter-4">Android networking and device services</a></li><li><a href="#chapter-5">Saving state, files and preferences</a></li><li><a href="#chapter-6">Hall-reservation assignment and design</a></li><li><a href="#chapter-7">Past paper practice · build, lifecycle, architecture and Jetpack</a></li><li><a href="#chapter-8">Quick recall</a></li></ol><p class="paper-nav"><a href="../3rdy2ndsem/3rdy2ndsem/Past%20Paper%20Revision.html">Past paper revision guide →</a></p></nav><div><article id="chapter-1"><h2>Mobile platforms and development approaches</h2><p>Mobile apps support communication, mobility, payments, education, navigation and field work. Evolution: basic phones and SMS → smartphones and app stores → always-connected services. Android and iOS are major examples, with HarmonyOS and older/niche platforms covered in slides. A development stack includes UI, local storage, HTTP API, backend business logic, database and testing.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>How it works</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native</td>
+<td>Kotlin/Java with Android SDK, Swift with iOS SDK</td>
+<td>Direct device APIs and platform UI. Separate platform work.</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Web technology inside a native container</td>
+<td>Shared HTML/CSS/JS with plugins for device APIs.</td>
+</tr>
+<tr>
+<td>Cross-platform</td>
+<td>Shared framework renders or bridges app UI (Flutter, React Native)</td>
+<td>Shared code with platform integration and testing still required.</td>
+</tr>
+<tr>
+<td>Web/PWA</td>
+<td>Browser-delivered responsive web app</td>
+<td>Broad reach and easy updates. Device/API access depends on browser capabilities.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose for target platforms, offline behavior, hardware APIs, performance, team skills and maintenance. Use emulator and real-device testing, plus UI, service and storage tests.</p><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Mobile_Application_Development_Lecture_Slides 01.pdf<span class="meta"> · 27 pp.</span></li></ul></details></article><article id="chapter-2"><h2>Density, layout, adapters and fragments</h2><p>px is physical pixels. PPI describes screen pixel density. Screen size is diagonal physical length; resolution is pixel dimensions. <strong>dp</strong> scales UI size relative to Android's baseline. <strong>sp</strong> follows density and user font scaling. Nominal conversion px=dp×dpi/160. 48 dp at 320 dpi = <strong>96 px</strong>. Use flexible widths, appropriate typography, breakpoints, layout previews and varied device sizes.</p>
+<ul>
+<li>Imperative UI issues UI changes through operations. Declarative Compose describes UI from state and recomposes affected parts. View is one UI object; ViewGroup contains and lays out views.</li>
+<li>LinearLayout = row/column, RelativeLayout = positions relative to elements/parent, TableLayout = rows/columns, FrameLayout = stack, ListView/GridView = adapter-backed lists/grids. AbsoluteLayout is a legacy fixed-coordinate layout. Use <code>wrap_content</code>, <code>match_parent</code>, dp, weight in LinearLayout and padding vs margin correctly.</li>
+<li>Widget examples: TextView labels, EditText input, Button actions, CheckBox independent options, RadioGroup mutually exclusive options, Spinner selection and ProgressBar feedback.</li>
+<li>RecyclerView separates container, LayoutManager, ViewHolder and Adapter. Adapter creates holders, binds model values, returns item count. RecyclerView reuses views; LayoutManager controls arrangement. ArrayAdapter suits simple ListView/Spinner, BaseAdapter custom legacy lists, CursorAdapter cursor data. In Compose, LazyColumn/LazyVerticalGrid render lists/grids efficiently.</li>
+<li>Fragment is a reusable component hosted by an activity. Common sequence: onAttach → onCreate → onCreateView → onViewCreated → onStart → onResume → onPause → onStop → onDestroyView → onDestroy → onDetach. View lifecycle can end while fragment survives. Observe UI data with viewLifecycleOwner and clear view bindings at onDestroyView. FragmentManager handles add/replace/remove and optional back stack. A phone can show a list and then detail, a tablet can show both.</li>
+</ul><details class="refs"><summary>Chapter references (2)</summary><ul class="topic-list"><li>4.Design User Interfaces.pdf<span class="meta"> · 51 pp.</span></li><li>4.Design User Interfaces_2.pdf<span class="meta"> · 51 pp.</span></li></ul></details></article><article id="chapter-3"><h2>Intents, Linkify and broadcast receivers</h2><p><strong>Explicit intent</strong> targets a specific component and can carry extras such as booking ID. <strong>Implicit intent</strong> specifies action/data and lets Android resolve an eligible handler, e.g. ACTION_VIEW + HTTPS URI. An intent-filter advertises actions, data and categories. Use Activity Result APIs to ask a picker for an image and handle cancellation or an unavailable provider.</p>
+<pre><code class="language-kotlin">val intent = Intent(this, BookingDetailActivity::class.java)
+intent.putExtra(&quot;booking_id&quot;, 42)
+startActivity(intent)
+</code></pre>
+<p>Linkify turns text matches into clickable URLs, email or phone links. Enable from XML or apply Linkify.addLinks with controlled patterns; keep text meaningful. A broadcast sends an event via Intent. BroadcastReceiver handles its action in onReceive, should finish quickly and can hand off longer work. A manifest receiver and a dynamically registered receiver have different activation and lifecycle rules. Register/unregister dynamic listeners in matched lifecycle scopes and limit exposure of internal events. Legacy LocalBroadcastManager examples illustrate in-app messaging.</p><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Intents and Broadcast Receivers in Android.pdf<span class="meta"> · 32 pp.</span></li></ul></details></article><article id="chapter-4"><h2>Android networking and device services</h2><p>HTTP operations: GET retrieves, POST commonly creates/submits, PUT replaces, DELETE removes. HTTPS uses TLS. Status ranges include 2xx success, 4xx client error, 5xx server error. INTERNET manifest permission opens network access, ACCESS_NETWORK_STATE supports connectivity inspection. Network present and public Internet reachability can differ. Perform network I/O away from main thread; represent Loading, Success, Empty and Error states. Handle timeouts and canceled work.</p>
+<ul>
+<li>Retrofit defines annotated service methods, data classes, base URL, converters and an HTTP client. <code>@Path</code> fills path segment, <code>@Query</code> adds parameter, <code>@Header</code> adds header, <code>@Body</code> writes serialized content. Gson maps JSON fields. OkHttp interceptor can supply consistent headers or debug logging; protect credentials in logs. Check HTTP status and parsing errors.</li>
+<li>JSON uses objects/arrays and is compact. XML uses elements/attributes with nesting. DownloadManager suits OS-managed downloads. Store private app files internally; select public/shared destinations based on user-facing need and platform rules.</li>
+<li>Bluetooth and Wi-Fi answer format: define task → state connectivity/permissions → perform scan/connect with suitable platform API → update UI on state changes. Bluetooth often involves discovery/permissions, pairing/connection and data. Wi-Fi steps depend on OS version and feature. Telecom API addresses call integration and default dialer roles. Version comparisons in slides belong to their SDK context.</li>
+</ul><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>6.Android Network Programming.pdf<span class="meta"> · 33 pp.</span></li></ul></details></article><article id="chapter-5"><h2>Saving state, files and preferences</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+<th>Typical lifespan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small transient UI state</td>
+<td>savedInstanceState or rememberSaveable</td>
+<td>Recreation and supported system process restoration</td>
+</tr>
+<tr>
+<td>Screen data across rotation</td>
+<td>ViewModel with observable LiveData/Flow</td>
+<td>ViewModel owner remains; persistence needed after process loss</td>
+</tr>
+<tr>
+<td>Small settings</td>
+<td>SharedPreferences or a settings store</td>
+<td>On disk across app launches</td>
+</tr>
+<tr>
+<td>Structured data</td>
+<td>SQLite/Room</td>
+<td>Persistent and queryable</td>
+</tr>
+<tr>
+<td>Documents/media</td>
+<td>Files with appropriate storage access</td>
+<td>Persistent depending on location</td>
+</tr>
+</tbody>
+</table></div>
+<p>Phone එක rotate වුණොත් screen එක ආයෙත් build වෙන්න පුළුවන්. දැනට select කරපු date එක UI state එකේ තියාගන්න. Booking එක පසුවත් ඕන නිසා database එකට ලියන්න.</p>
+<p>Example: selected date/filter in saved UI state, loaded schedule in ViewModel, theme in preferences, reservation records in SQLite. LiveData delivers updates to active lifecycle observers. Headless fragments in slides represent legacy no-UI holders. Explain their lifecycle role and ViewModel alternative. Preferences are useful for small key/value data; transactions, complex searches and booking integrity need a database.</p><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>7. Files_Saving_State_Preferences.pdf<span class="meta"> · 15 pp.</span></li></ul></details></article><article id="chapter-6"><h2>Hall-reservation assignment and design</h2><p>Scenario: students and lecturers view schedules, lecturers can book rooms, account and bookings screens show user actions. Build screen flow Welcome → Sign-in/Register → Schedule → detail/reserve → My bookings/Account. Registration assigns student or lecturer role in local demo. Design uses Kotlin/Compose Material 3, Navigation 3, date strip/calendar and filters, phone bottom navigation and wide sidebar. SQLite holds local accounts and reservations, validates actor role/ownership and prevents overlaps. Credentials and recovery codes are stored as salted PBKDF2 hashes in the design. Relate that requirement to secure handling and the difference between a local demo and a synchronized service.</p>
+<p>Overlap test for same room: existing start &lt; requested end AND requested start &lt; existing end. 09:00–10:00 conflicts with 09:30–10:30; 10:00–11:00 can follow when end is exclusive. Include valid booking, concurrent/double confirmation, invalid interval, student denied, lecturer cannot cancel another account's booking, empty schedule, rotation and offline conditions. Screenshot examples in assignment illustrate navigation and screen expectations.</p><details class="refs"><summary>Chapter references (2)</summary><ul class="topic-list"><li>Lab_Lecture_Hall_Reservation_Assignment.pdf<span class="meta"> · 6 pp.</span></li><li>Lab-Lecture-Hall-Design.pdf<span class="meta"> · 1 pp.</span></li></ul></details></article><article id="chapter-7"><h2>Past paper practice · build, lifecycle, architecture and Jetpack</h2><ul>
+<li><strong>AndroidManifest.xml</strong> declares components, permissions and other app metadata. <strong>build.gradle / build.gradle.kts</strong> sets plugin, dependencies and build options. <strong>dimens.xml</strong> stores reusable dimensions. <strong>minSdk</strong> = lowest device API, <strong>targetSdk</strong> = behavior level targeted, <strong>compileSdk</strong> = available APIs at compile time. Backward compatibility uses AndroidX/resources and conditional checks for newer APIs. Build flow: Kotlin/Java compilation, Android resources/manifest processing, D8/R8 as applicable to DEX, packaging and signing for install/distribution. <a href="https://developer.android.com/build">Android build configuration</a></li>
+<li><strong>Activity lifecycle</strong> launch → onCreate → onStart → onResume; going away → onPause → onStop, possibly onDestroy. Configuration recreation can rebuild Activity. Scope observers, coroutine jobs and receiver registration to lifecycle; an Activity held by a long-lived singleton causes leaks. Permissions: declare required ones, request dangerous permissions at runtime when relevant, respond safely to denial and keep visible rationale.</li>
+<li><strong>MVVM</strong> Model/data (repository/Room/API) → ViewModel exposes UI state and handles events → View renders and forwards events. This gives reusable logic, lifecycle-aware state, easier tests and limited dependencies. XML Data Binding needs build feature enabled and an XML layout using <code>&lt;layout&gt;</code> with variables. Bind lifecycle owner when using LiveData. ConstraintLayout arranges views via constraints and can avoid deep nesting. For legacy layouts compare view relationships and use cases.</li>
+<li><strong>Jetpack</strong> groups libraries for common Android concerns. Room supplies entity, DAO and database abstractions plus SQL checks and migration support. ViewModel owns screen state. Navigation components manage destinations/back stack. Prefer clear ownership and testing boundaries. Room still needs correct schema, transactions, migrations and dispatching.</li>
+<li><strong>JSON scenario</strong>: object <code>{"id":42,"room":"Lab A"}</code> → Kotlin <code>data class Hall(val id: Int, val room: String)</code> or equivalent Java POJO with int id, String room. JSON deserialization maps text → object. Serialization maps object → text. Receive data, parse safely, handle null/missing values and show loading/error states.</li>
+</ul>
+<p>Past paper answer pattern: define the component, show its data or lifecycle diagram, give one normal example and one edge case such as rotation, missing permission or process death.</p><details class="refs"><summary>Chapter references (3)</summary><ul class="topic-list"><li>mob dev 24.pdf<span class="meta"> · 3 pp.</span></li><li>mob dev 25.pdf<span class="meta"> · 3 pp.</span></li><li>mob dev 26.pdf<span class="meta"> · 3 pp.</span></li></ul></details></article><article id="chapter-8"><h2>Quick recall</h2><ol>
+<li>What happens to ViewModel after rotation versus process death? <strong>Answer:</strong> It normally survives rotation, and needs saved state or persistence for process restoration.</li>
+<li>Why 48 dp instead of 48 px? <strong>Answer:</strong> dp adjusts nominal size by density so the target remains usable across screens.</li>
+<li>Where do you put a URL query and JSON payload in Retrofit? <strong>Answer:</strong> <code>@Query</code> and <code>@Body</code> respectively.</li>
+<li>Draw activity startup through a hall detail screen and show how a booking ID moves between components.</li>
+</ol></article><details class="catalog"><summary>Source checklist (8)</summary><ul class="topic-list"><li>4.Design User Interfaces.pdf<span class="meta"> · 51 pp.</span></li><li>4.Design User Interfaces_2.pdf<span class="meta"> · 51 pp.</span></li><li>6.Android Network Programming.pdf<span class="meta"> · 33 pp.</span></li><li>7. Files_Saving_State_Preferences.pdf<span class="meta"> · 15 pp.</span></li><li>Intents and Broadcast Receivers in Android.pdf<span class="meta"> · 32 pp.</span></li><li>Lab_Lecture_Hall_Reservation_Assignment.pdf<span class="meta"> · 6 pp.</span></li><li>Mobile_Application_Development_Lecture_Slides 01.pdf<span class="meta"> · 27 pp.</span></li><li>Lab-Lecture-Hall-Design.pdf<span class="meta"> · 1 pp.</span></li></ul></details></div></div></main></body></html>

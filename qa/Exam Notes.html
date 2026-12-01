@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Quality Assurance | Semester 6</title><style>
+:root{color-scheme:light;--bg:#edf3f5;--paper:#fff;--navy:#153047;--ink:#182d39;--muted:#48606d;--line:#d9e5e8;--accent:#12675c;--soft:#edf8f5}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Segoe UI','Iskoola Pota',Nirmala UI,sans-serif}
+a{color:#095d65;text-decoration-thickness:.08em;text-underline-offset:.15em} a:hover{color:#002b39} a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cd8138;outline-offset:3px}
+header{background:var(--navy);color:white;padding:2.8rem 1.3rem 2.5rem;border-bottom:5px solid #3aa58d}
+.wrap{max-width:1180px;margin:0 auto} .crumb{color:#c1e9e2;font-size:.91rem;text-decoration:none} .crumb:hover{color:white}
+h1,h2,h3{line-height:1.22} h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;margin:.6rem 0 .5rem;max-width:24ch} h2{font-size:1.55rem;margin:0 0 .85rem;color:var(--navy)} h3{font-size:1.17rem}
+.deck{color:#f0f7f9;max-width:70ch;margin:0}.lead{border-left:4px solid #208373;background:var(--soft);padding:.8rem 1rem;margin:0 0 1.3rem;border-radius:0 .65rem .65rem 0}
+main.wrap{padding:1.6rem 1rem 3rem} .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.25rem;align-items:start}
+nav,article,.source,details.catalog{background:var(--paper);border:1px solid var(--line);border-radius:.9rem}
+nav{position:sticky;top:1rem;padding:1rem;max-height:calc(100vh - 2rem);overflow:auto} nav strong{display:block;margin-bottom:.4rem} nav ol{margin:.2rem 0 .6rem;padding-left:1.35rem} nav a{display:block;padding:.25rem 0;font-size:.94rem}
+article,.source{padding:clamp(1rem,3vw,1.7rem);margin:0 0 1rem;scroll-margin-top:1rem}
+article p,article li{max-width:86ch} p{margin:.55rem 0 .9rem} li{margin:.32rem 0} li p{margin:.2rem 0} strong{color:#114e49}
+.table-scroll{overflow-x:auto;margin:1rem 0} table{width:100%;border-collapse:collapse;font-size:.94rem} th,td{text-align:left;vertical-align:top;padding:.55rem .66rem;border:1px solid var(--line)} th{background:#dceeea;color:#123c37} tbody tr:nth-child(even){background:#f6faf9}
+code{background:#eaf2f4;border-radius:4px;padding:.12em .3em;color:#123849;font-family:Consolas,monospace;font-size:.92em} pre{background:#10283a;color:#effafd;padding:1rem;border-radius:.65rem;overflow:auto;line-height:1.45} pre code{color:inherit;background:transparent;padding:0}
+details.refs{background:#f5faf9;border:1px solid var(--line);padding:.5rem .85rem;border-radius:.55rem;margin-top:1rem;font-size:.89rem} details.catalog{padding:1rem 1.45rem;margin-top:1rem} summary{cursor:pointer;font-weight:650;color:var(--accent)} .meta{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1rem} .card{display:block;background:white;border:1px solid var(--line);border-radius:.85rem;padding:1.1rem;text-decoration:none} .card strong{display:block;font-size:1.13rem} .card span{display:block;margin-top:.3rem;color:var(--muted)} .card:hover{border-color:var(--accent)}
+.topic-list{margin:.5rem 0 0;padding-left:1.2rem} .paper-nav{margin-top:.6rem} .paper-nav a{font-weight:650}.refs ul,.catalog ul{padding-left:1.3rem;overflow-wrap:anywhere}
+@media(max-width:790px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} nav ol{columns:2} nav li{break-inside:avoid} article,.source{padding:1rem}}
+@media(max-width:540px){nav ol{columns:1} th,td{min-width:8rem} header{padding:1.8rem 1rem}}
+@media print{@page{size:A4;margin:13mm}html{scroll-behavior:auto}body{background:white;font-size:10.5pt}header{padding:0 0 7mm;background:white;color:#122b3e;border-bottom:1px solid #8ca6aa}.crumb,nav{display:none}h1{font-size:25pt}.deck{color:#253a45} main.wrap{padding:.7rem 0 0}.layout{display:block} article,.source{border:0;border-radius:0;padding:0 0 .6rem;margin:0} h2,h3{break-after:avoid} table,pre,.lead{break-inside:avoid} pre{white-space:pre-wrap;background:#f0f5f6;color:#172d3a} .table-scroll{overflow:visible} a{color:#193b41}.refs{display:none}}
+.sidiag{background:white;border:1px solid #c6dfda;border-radius:14px;margin:0 0 1.25rem;padding:1.3rem}.sipath{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:#12675c}.sipath b{background:#e5f4ef;border:1px solid #aed3c9;border-radius:.45rem;padding:.45rem .7rem}@media(max-width:620px){.sipath{flex-direction:column;align-items:stretch;text-align:center}.sipath span{transform:rotate(90deg)}}.mindmap{background:#fff;border:1px solid #c6dfda;border-radius:14px;padding:1.3rem;margin-bottom:1.25rem}.mindroot{display:table;margin:0 auto;text-align:center;background:#153047;color:white;padding:.6rem 1rem;border-radius:.6rem}.mindbranches{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:0;padding:0;list-style:none}.mindbranches>li{flex:1 1 180px;position:relative;margin:0;padding-top:1.45rem}.mindbranches>li:before{content:'';display:block;position:absolute;top:0;height:1.45rem;left:50%;border-left:2px solid #55988d}.mindbranches>li:after{content:'';position:absolute;top:0;left:-.5rem;right:-.5rem;border-top:2px solid #55988d}.mindbranches>li:first-child:after{left:50%}.mindbranches>li:last-child:after{right:50%}.mindstem{height:1rem;width:50%;border-right:2px solid #55988d}.mindbranches h3{background:#e4f3ee;color:#13584e;border-radius:.45rem;padding:.55rem;text-align:center;margin:0}.mindbranches ul{margin:.65rem 0 0 .85rem;padding-left:1.2rem;border-left:2px solid #bdd9d2}.mindbranches li{overflow-wrap:anywhere}@media(max-width:760px){.mindroot{margin-left:0}.mindstem{display:none}.mindbranches{display:block;border-left:2px solid #55988d;margin-left:1rem;padding-left:1rem}.mindbranches>li{padding-top:.8rem}.mindbranches>li:after{display:none}.mindbranches>li:before{height:0;top:2rem;left:-1rem;width:1rem;border-top:2px solid #55988d}.mindbranches h3{text-align:left}}</style></head>
+<body><header><div class="wrap"><a class="crumb" href="../index.html">← Semester 6 · Exam notes</a><h1>Software Quality Assurance</h1><p class="deck">Test design, estimation, management, Agile සහ automation</p></div></header>
+<main class="wrap"><p class="lead" lang="si">Test case එකට input දීලා expected result එකත් ලියන්න. Marks ලැබෙන්නේ technique එකේ නමට අමතරව ඒක scenario එකට apply කරන විදිහටයි.</p><section class="mindmap" aria-label="Mind map"><h2>පාඩමේ Mind Map</h2><div class="mindroot">Software Quality Assurance</div><div class="mindstem"></div><ul class="mindbranches"><li><h3>Test සැලසුම</h3><ul><li>Scope හා product risk</li><li>Effort, schedule හා cost</li></ul></li><li><h3>Test design හා execution</h3><ul><li>Partitions හා boundaries</li><li>Expected / actual results</li></ul></li><li><h3>තත්ත්වය ඇගයීම</h3><ul><li>Coverage හා defects</li><li>Agile feedback හා regression</li></ul></li></ul></section><section class="sidiag" lang="si"><h2>සීමා අගයන් තෝරා test කරන හැටි</h2><p>මගීන් 1 සිට 4 දක්වා වෙන්කරගත හැකි නම් 1 සහ 4 පිළිගත යුතුයි. 0 සහ 5 ප්‍රතික්ෂේප කළ යුතුයි. මෙහිදී බලන්නේ developer විසින් සීමාව පරීක්ෂා කරන විට < සහ ≤ පටලවාගෙන තිබේද යන්නයි. Test case එකේ අපේක්ෂිත ප්‍රතිඵලය කලින් ලියන්න.</p><div class="sipath"><b>අවශ්‍යතාව කියවන්න</b> <span aria-hidden="true">→</span> <b>පහළ හා ඉහළ සීමා සොයන්න</b> <span aria-hidden="true">→</span> <b>සීමාව දෙපස අගයන් පරීක්ෂා කරන්න</b> <span aria-hidden="true">→</span> <b>ලැබුණු ප්‍රතිඵලය සසඳන්න</b></div></section><div class="layout"><nav aria-label="Contents"><strong>Contents</strong><ol><li><a href="#chapter-1">Testing සහ software quality</a></li><li><a href="#chapter-2">Test design, execution සහ defects</a></li><li><a href="#chapter-3">Estimate effort, schedule and cost</a></li><li><a href="#chapter-4">Test planning, monitoring, control and reporting</a></li><li><a href="#chapter-5">Agile and Scrum test management</a></li><li><a href="#chapter-6">Past paper practice · coverage, automation and test code</a></li><li><a href="#chapter-7">Quick recall</a></li></ol><p class="paper-nav"><a href="../3rdy2ndsem/3rdy2ndsem/Past%20Paper%20Revision.html">Past paper revision guide →</a></p></nav><div><article id="chapter-1"><h2>Testing සහ software quality</h2><p>Software testing කියන්නේ software එක ගැන evidence එකතු කරලා defects සහ product risk හඳුනාගන්න එක. Failure එකක් පේන්නේ run කරන විට. Defect එක source code, requirements හෝ design එකේ වැරැද්දක්. Human error → defect → failure කියන සම්බන්ධය example එකකින් ලියන්න. <strong>QA</strong> process improve කර defect ඇතිවීම අඩු කරයි. <strong>QC</strong> product එක පරීක්ෂා කර defects හඳුනාගනියි. <strong>Testing</strong> QC activity එකක්. Verification = specified requirements meet කරනවාද? Validation = userගේ ඇත්ත අවශ්‍යතාව meet කරනවාද?</p>
+<ul>
+<li>Waterfall → phases sequential. Late changes costly. V-model → development stage එකකට අදාළ test level එක කලින් plan කරනවා. Requirements ↔ acceptance, system specification ↔ system, architecture ↔ integration, modules ↔ component.</li>
+<li>Iterative development → repeated cycles. Agile → working increments, continuous feedback and collaboration. Functional testing බලන්නේ system එක කරන වැඩේ. Non-functional testing බලන්නේ ඒ වැඩේ කරන ආකාරය (performance, usability, reliability, security).</li>
+<li>Confirmation/retesting → specific fix එක නැවත check කරන්න. Regression → change එකෙන් ආශ්‍රිත features කැඩිලාද බලන්න.</li>
+<li>Product risk: booking එක duplicate වෙනවා. Project risk: tester හෝ environment එක unavailable. Risk level එක likelihood × impact model එකෙන් prioritize කරන්න. High-risk booking and payment paths කලින් test කරන්න.</li>
+<li>Failure case study එකකට chain එක ලියන්න: failure → impact → missing test/control → measurable improvement.</li>
+</ul><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Lecture 1 - SQA Fundamentals.pdf<span class="meta"> · 33 pp.</span></li></ul></details></article><article id="chapter-2"><h2>Test design, execution සහ defects</h2><p>Input cases ලියද්දී valid එකක්, invalid එකක්, boundary එකක් කියලා හේතුවත් හිතන්න. Boundary එකේ inclusive/exclusive condition එකෙන් expected result එක වෙනස් වෙනවා.</p>
+<p>Test case එකට ID, objective, preconditions, data, steps, expected result, actual result, status, evidence දාන්න. Positive case valid workflow එක check කරයි. Negative case invalid condition එකේ intended behavior check කරයි. Black-box techniques requirements හරහා cases ගනියි. White-box techniques code structure හරහා statement/branch coverage බලයි. Grey-box testerට partial internal knowledge තියෙනවා. Experience-based techniques: exploratory testing (learn, design, execute එකම session එකේ), error guessing සහ checklists.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Use it when</th>
+<th>Worked example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equivalence partitioning</td>
+<td>Inputs behave alike within groups</td>
+<td>Age 18–60 → &lt;18, 18–60, &gt;60. Pick 17, 35, 61.</td>
+</tr>
+<tr>
+<td>Boundary value analysis</td>
+<td>Defects likely at range edges</td>
+<td>Three-value BVA → 17, 18, 19 and 59, 60, 61.</td>
+</tr>
+<tr>
+<td>Decision table</td>
+<td>Result depends on combinations</td>
+<td>Registered? Payment valid? Four Boolean rules. Booking succeeds only when both Yes.</td>
+</tr>
+<tr>
+<td>State transition</td>
+<td>History matters</td>
+<td>Available → Reserved → Cancelled. Attempt a second reserve while Reserved.</td>
+</tr>
+<tr>
+<td>Pairwise</td>
+<td>Many configuration combinations</td>
+<td>OS × browser × locale. Cover every pair of values from distinct factors.</td>
+</tr>
+<tr>
+<td>Error guessing</td>
+<td>Familiar failure patterns</td>
+<td>Blank field, double click, network timeout, duplicate submit.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a taxi booking mind map branch into booking, location, pricing, driver assignment and cancellation. For each branch name both normal and failure behavior. During execution record expected vs actual, build/device, evidence and reproducibility. Example defect: “Two bookings created when Confirm is tapped twice,” with expected single booking, actual two IDs, steps and impact. Severity = impact. Priority = fixing urgency. Homepage typo can be low severity and high priority for a launch. Typical lifecycle: New → Assigned → In Progress → Fixed → Retest → Closed; failed retest → Reopened. Teams can also reject, defer or mark duplicate.</p><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Lecture 2 - Test Design Techniques  Test Execution.pdf<span class="meta"> · 47 pp.</span></li></ul></details></article><article id="chapter-3"><h2>Estimate effort, schedule and cost</h2><ul>
+<li>Start with scope, assumptions, historical data, people, environment, dependencies and risk. New integrations or unstable builds raise effort. Review estimates after actual data arrives.</li>
+<li><strong>WBS</strong> split work into small tasks, estimate them and add. <strong>Function points</strong> estimate functional size and use measured effort per point. <strong>Percentage distribution</strong> allocates an overall estimate to phases. <strong>Planning poker</strong> reveals differences through independent relative sizing. <strong>Wideband Delphi</strong> gathers expert estimates, discussions and revised rounds.</li>
+<li>Weighted three-point estimate = (O + 4M + P)/6. O = optimistic, M = most likely, P = pessimistic. For 4, 7, 16 hours → (4+28+16)/6 = <strong>8 hours</strong>. If the question requests the simple three-point mean, use (O+M+P)/3.</li>
+<li>Effort is labor hours. Duration uses staff capacity and dependencies. 24 tester-hours at six effective hours/day takes four person-days. If two testers share independent work equally, elapsed time can be two days. Cost = labor (hours × rate by role) + applicable tool/environment/other costs. At Rs 1,500/hour plus Rs 5,000 tools, 24 hours costs <strong>Rs 41,000</strong>.</li>
+<li>Schedule: smoke tests after build deployment, integration after dependencies arrive, regression after fixes, exit review before release. Assign role, calendar and environment to each suite.</li>
+</ul><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Lecture 3 - Test Estimation  Scheduling (1).pdf<span class="meta"> · 29 pp.</span></li></ul></details></article><article id="chapter-4"><h2>Test planning, monitoring, control and reporting</h2><p>Test plan එකේ scope, objectives, exclusions, approach, environment/data, test levels/types, roles, estimates, schedule, reporting, defects, risks and entry/exit criteria දාන්න. Entry example: stable build deployed and fixtures available. Exit example: all critical scenarios passed and release authority assessed remaining defects. Independent testers offer different perspectives and can challenge assumptions. Keep shared communication so independence does not become isolation.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Exam answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitoring</td>
+<td>Measure progress, coverage, execution, effort and defect trends against plan.</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Take action: reprioritize tests, allocate people, unblock an environment, reschedule or escalate.</td>
+</tr>
+<tr>
+<td>Progress report</td>
+<td>During testing: planned vs actual, blockers, open risks and next actions.</td>
+</tr>
+<tr>
+<td>Summary report</td>
+<td>At a milestone: scope, coverage, deviations, defect status, residual risk and release recommendation.</td>
+</tr>
+<tr>
+<td>QA lead vs tester</td>
+<td>Lead coordinates strategy, resources and reporting. Tester analyzes, designs, executes, records and reports.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Metric example: 80 planned, 60 executed, 48 passed → execution progress 75%, pass rate on executed cases 80%. State the denominator. For a test-plan scenario match chosen controls to real risks of that product. Communicate impact and evidence with developers and the business team.</p><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Lecture 4 - Test-Management.pdf<span class="meta"> · 54 pp.</span></li></ul></details></article><article id="chapter-5"><h2>Agile and Scrum test management</h2><p>Waterfall usually delays integrated hands-on testing. Agile brings QA, development and business together during refinement, builds and demos. Scrum uses timeboxed sprints. Kanban visualizes flow and limits WIP. SAFe addresses alignment and coordination at larger scale.</p>
+<ul>
+<li>Product Owner prioritizes product backlog and clarifies value. Scrum Master supports Scrum and removes impediments. Developers including QA skills collaborate on the increment. Epic → user stories → tasks. Story form: “As a rider, I want to see a fare estimate so that I can decide before booking.”</li>
+<li>Refinement clarifies acceptance criteria, splits large stories and sizes work. Sprint planning selects a goal and work. Daily Scrum inspects progress toward goal. Review inspects the increment with stakeholders. Retrospective chooses improvements to teamwork and process.</li>
+<li>Story points estimate relative effort, complexity and uncertainty. T-shirt sizing is coarse. Velocity = points completed per sprint under the team's definition of done. At 20, 22, 18 points, recent average = 20 points. A burndown shows remaining work over time. A cumulative flow diagram shows workflow bands and possible bottlenecks. Thickening test column suggests work entering faster than it leaves.</li>
+<li>Spillover: discuss unfinished work in review/planning and agree priorities. During a capacity drop, remove lower-value work while protecting the sprint goal and acceptance criteria.</li>
+<li><strong>TDD</strong> red → green → refactor. Write a failing automated test, make it pass, improve design. <strong>BDD</strong> align on behavior through shared scenarios. Example: Given a rider has a valid fare quote, When Confirm is pressed, Then one booking ID is created. Automate key behavior and rerun regressions in CI.</li>
+</ul><details class="refs"><summary>Chapter references (1)</summary><ul class="topic-list"><li>Lecture 6 - Test Management in Agile (1).pdf<span class="meta"> · 65 pp.</span></li></ul></details></article><article id="chapter-6"><h2>Past paper practice · coverage, automation and test code</h2><ul>
+<li>Principles: testing shows presence of defects, exhaustive testing is impractical, test early, defects cluster, vary repeat tests, adapt to context, and a defect-free implementation can still miss user needs. McCall quality factor examples: correctness, reliability, efficiency, integrity, usability, maintainability, testability, flexibility, portability, reusability, interoperability.</li>
+<li>Static reviews/analysis inspect artifacts without execution. Dynamic testing runs software. Requirements Traceability Matrix maps requirement IDs → test cases → run/defect status for coverage and change impact. Root cause analysis asks why repeatedly, checks evidence and converts findings into process changes. Example: duplicate checkout defect → unclear idempotency acceptance criteria → add criterion, design review and concurrent end-to-end test.</li>
+<li><strong>CFG</strong> nodes represent operations/decisions, edges represent transitions. Statement coverage = executed executable statements ÷ total. Branch coverage = exercised decision outcomes ÷ total. Path coverage = exercised feasible paths ÷ specified feasible paths. Loops can create many paths; test zero where possible, one, many and relevant boundaries. For <code>if age &gt;= 18: approve(); log()</code> where log executes regardless, testing age 18 covers both executable calls, but one of two decision outcomes. Add 17 to cover both outcomes.</li>
+<li>Automation types: unit/API/UI, regression and build smoke checks. Manual testing remains valuable for exploratory and usability work. Frameworks: linear recording, modular reusable components, data-driven parameter sets, keyword-driven commands, hybrid combination. Page Object Model collects UI locators/operations. Selenium locator examples: ID, name, CSS selector, XPath, link text, class and tag (choose uniqueness and stability). Use stable IDs/test attributes, controlled fixtures and waits for observable conditions. Keep versioned scripts, predictable test data and failure evidence in CI/CD. AI-assisted test generation can help propose scenarios, while teams still verify assertions, coverage, bias and reliability.</li>
+<li>Risk example: banking system 1,000 users. Prioritize posted balance integrity, interrupted integration, authentication, peak-load latency and localization. Test atomic updates/reconciliation, integration failures, load and soak, then language labels and formatting for Sinhala/Tamil/English. Define test data and recovery evidence.</li>
+</ul>
+<p><strong>2026 discount question.</strong> Four cases: Regular 100→95, Premium 100→90, price 0→ValueError, unknown customer type→ValueError. Use approximate comparison for floating point if needed.</p>
+<pre><code class="language-python">import pytest
+from discounts import calculate_discount
+
+@pytest.mark.parametrize(&quot;customer, expected&quot;, [(&quot;Regular&quot;, 95), (&quot;Premium&quot;, 90)])
+def test_discount(customer, expected):
+    assert calculate_discount(100, customer) == pytest.approx(expected)
+
+@pytest.mark.parametrize(&quot;price, customer&quot;, [(0, &quot;Regular&quot;), (100, &quot;Unknown&quot;)])
+def test_invalid_input(price, customer):
+    with pytest.raises(ValueError):
+        calculate_discount(price, customer)
+</code></pre><details class="refs"><summary>Chapter references (3)</summary><ul class="topic-list"><li>SQA 24.pdf<span class="meta"> · 4 pp.</span></li><li>SQA 25.pdf<span class="meta"> · 6 pp.</span></li><li>SQA 26.pdf<span class="meta"> · 4 pp.</span></li></ul></details></article><article id="chapter-7"><h2>Quick recall</h2><ol>
+<li>A previously fixed fare bug reappears after an unrelated release. Which tests protect against it? <strong>Answer:</strong> Confirmation verifies the original fix. Regression exercises fare calculation across later changes.</li>
+<li>A test dashboard shows 90% pass rate. What evidence is missing? <strong>Answer:</strong> Planned, executed, blocked and failed counts, test scope, severity and open risk.</li>
+<li>A taxi booking accepts 1–4 passengers. Give six boundary cases using three-value BVA. <strong>Answer:</strong> 0, 1, 2, 3, 4, 5.</li>
+<li>Given 8, 11 and 20 hours, weighted estimate? <strong>Answer:</strong> (8+44+20)/6 = 12 hours.</li>
+</ol></article><details class="catalog"><summary>Source checklist (5)</summary><ul class="topic-list"><li>Lecture 1 - SQA Fundamentals.pdf<span class="meta"> · 33 pp.</span></li><li>Lecture 2 - Test Design Techniques  Test Execution.pdf<span class="meta"> · 47 pp.</span></li><li>Lecture 3 - Test Estimation  Scheduling (1).pdf<span class="meta"> · 29 pp.</span></li><li>Lecture 4 - Test-Management.pdf<span class="meta"> · 54 pp.</span></li><li>Lecture 6 - Test Management in Agile (1).pdf<span class="meta"> · 65 pp.</span></li></ul></details></div></div></main></body></html>
